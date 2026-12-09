@@ -23,6 +23,7 @@ Judge `qwen2.5-coder:7b` (family `qwen`, the generator's is `gemma`); 75 answers
 - unanswerable: supported 1 of 1, answers the question 1 of 1
 
 ## Agreement with the human labels (PLAN.md §9)
-no verdict yet: 0 labels, and at least 30 are needed (the plan asks for 60)
+κ = 0.00 over 31 labels, below 0.6: the judge is EXCLUDED from headline claims (PLAN.md §9)
+- both supported 30, both unsupported 0, human supported and judge not 1, judge supported and human not 0
 
 These are the numbers of one system on a small, easy, provisional set; a deterministic check is a floor, the judge is a model's opinion, and neither says an answer is true.
