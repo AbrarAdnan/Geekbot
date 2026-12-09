@@ -167,7 +167,9 @@ class GeekbotClient:
                 method,
                 path,
                 headers={**self._auth, **(headers or {})},
-                timeout=httpx.Timeout(timeout, connect=CONNECT_TIMEOUT_S),
+                # A plain tuple (connect, read, write, pool), not `httpx.Timeout`: Starlette's TestClient
+                # is now an `httpx2` client and rejects the other library's Timeout class.
+                timeout=(CONNECT_TIMEOUT_S, timeout, timeout, timeout),
                 **kwargs,
             )
         except httpx.TransportError as error:
@@ -352,8 +354,12 @@ class GeekbotClient:
                 path,
                 json=body,
                 headers=self._auth,
-                timeout=httpx.Timeout(
-                    REQUEST_TIMEOUT_S, connect=CONNECT_TIMEOUT_S, read=STREAM_READ_TIMEOUT_S
+                # Tuple order: connect, read, write, pool (see `_request` for why not `httpx.Timeout`).
+                timeout=(
+                    CONNECT_TIMEOUT_S,
+                    STREAM_READ_TIMEOUT_S,
+                    REQUEST_TIMEOUT_S,
+                    REQUEST_TIMEOUT_S,
                 ),
             ) as response:
                 if response.is_error:
